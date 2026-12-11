@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <extension type="template" client="site" method="upgrade">
 	<name>ruhepol</name>
-	<version>1.1.2</version>
+	<version>1.1.3</version>
 	<creationDate>2026-12</creationDate>
 	<author>Frank</author>
 	<copyright>(C) 2026</copyright>
@@ -107,6 +107,12 @@
 					label="TPL_RUHEPOL_STICKY_LABEL">
 					<option value="0">JNO</option>
 					<option value="1">JYES</option>
+				</field>
+				<field name="hidePageTitle" type="list" default="none" validate="options"
+					label="TPL_RUHEPOL_HIDETITLE_LABEL" description="TPL_RUHEPOL_HIDETITLE_DESC">
+					<option value="none">TPL_RUHEPOL_HIDETITLE_NONE</option>
+					<option value="home">TPL_RUHEPOL_HIDETITLE_HOME</option>
+					<option value="all">TPL_RUHEPOL_HIDETITLE_ALL</option>
 				</field>
 				<field name="imageShadow" type="radio" layout="joomla.form.field.radio.switcher" default="1" filter="integer"
 					label="TPL_RUHEPOL_SHADOW_LABEL" description="TPL_RUHEPOL_SHADOW_DESC">

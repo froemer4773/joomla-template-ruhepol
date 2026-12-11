@@ -68,6 +68,14 @@ a:hover, a:focus { color: var(--rp-accent); }
 }
 .page-header + .page-header { margin-top: -32px; }
 
+/* Seitentitel ausblenden (Template-Einstellung „Seitentitel ausblenden“) */
+.rp-hide-title-all main .page-header,
+.rp-hide-title-all main :is(.com-content-category-blog, .com-content-featured, .com-contact) > h1,
+.rp-hide-title-home.is-home main .page-header,
+.rp-hide-title-home.is-home main :is(.com-content-category-blog, .com-content-featured, .com-contact) > h1 {
+  display: none;
+}
+
 /* ---------- Kopf ---------- */
 .rp-header { background: var(--rp-bg); position: relative; z-index: 30; }
 .rp-header.is-sticky { position: sticky; top: 0; box-shadow: 0 6px 14px rgba(0, 0, 0, .06); }
@@ -107,8 +115,8 @@ a:hover, a:focus { color: var(--rp-accent); }
 
 /* ---------- Hero ---------- */
 .rp-hero {
-  position: relative; overflow: hidden;
-  min-height: clamp(260px, 34vw, var(--rp-hero-h));
+  position: relative; overflow-x: clip;
+  height: auto; min-height: clamp(260px, 34vw, var(--rp-hero-h));
   display: grid; place-items: center; text-align: center; padding: 40px 16px;
   background:
     radial-gradient(60% 80% at 25% 35%, #d8d0c8 0, transparent 70%),

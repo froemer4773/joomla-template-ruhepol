@@ -65,6 +65,7 @@ $bodyClass = 'site ' . $option
     . ($isHome ? ' is-home' : '')
     . ($hasSidebar ? ' has-sidebar' : '')
     . ($params->get('imageShadow', 1) ? ' rp-shadows' : '')
+    . (in_array($params->get('hidePageTitle', 'none'), ['home', 'all'], true) ? ' rp-hide-title-' . $params->get('hidePageTitle') : '')
     . ($pageclass ? ' ' . htmlspecialchars($pageclass, ENT_QUOTES, 'UTF-8') : '')
     . ($this->direction === 'rtl' ? ' rtl' : '');
 ?>

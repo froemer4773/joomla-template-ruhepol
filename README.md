@@ -1,9 +1,9 @@
 # Ruhepol – Joomla-6-Template für Yoga- und Physiostudios
 
-Version 1.1.2 · Schriften lokal eingebunden (keine Verbindung zu Google)
+Version 1.1.3 · Schriften lokal eingebunden (keine Verbindung zu Google)
 
 ## Installieren
-1. Backend: **System → Installieren → Erweiterungen**, Datei `tpl_ruhepol_1.1.2.zip` aus dem Ordner [`packages/`](packages/) hochladen.
+1. Backend: **System → Installieren → Erweiterungen**, Datei `tpl_ruhepol_1.1.3.zip` aus dem Ordner [`packages/`](packages/) hochladen.
 2. Ruhepol wird bei der Installation automatisch Standard-Template. Sonst: **System → Site-Template-Stile**, bei „Ruhepol - Standard“ auf den Stern klicken.
 
 ## Startaufbau bei frischer Installation (ab 1.1.0)
@@ -27,7 +27,7 @@ Auf einer Seite mit vorhandenen Beiträgen wird nur das Template gesetzt, sonst 
 
 **Farben**: Hintergrund, Text, Hauptfarbe (Titel, Links, Buttons), Akzentfarbe (aktiver Menüpunkt, Leitsatz, Hover), Footer.
 
-**Erweitert**: Kopf beim Scrollen fixieren, Schatten an Bildern, Copyright-Zeile (`{year}` = aktuelles Jahr).
+**Erweitert**: Kopf beim Scrollen fixieren, Seitentitel ausblenden (nie, nur Startseite, überall), Schatten an Bildern, Copyright-Zeile (`{year}` = aktuelles Jahr).
 
 ## Modulpositionen
 | Position | Wofür |
@@ -66,7 +66,7 @@ PHP-Syntax, XML, Sprachdateien und Darstellung (Desktop und Handy) sind geprüft
 Vorschau: `template/media/images/template_preview.png`
 
 ## Updates über Joomla
-Ab Version 1.1.2 meldet sich das Template bei Joomla mit einem Update-Server. Neue Versionen erscheinen unter **System → Aktualisieren → Erweiterungen** und lassen sich dort mit einem Klick installieren. Wer eine ältere Version hat, installiert 1.1.2 einmal von Hand.
+Ab Version 1.1.3 meldet sich das Template bei Joomla mit einem Update-Server. Neue Versionen erscheinen unter **System → Aktualisieren → Erweiterungen** und lassen sich dort mit einem Klick installieren. Wer eine ältere Version hat, installiert 1.1.2 einmal von Hand.
 
 Neue Version veröffentlichen:
 1. `<version>` in `template/templateDetails.xml` erhöhen
