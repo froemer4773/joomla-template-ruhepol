@@ -7,9 +7,9 @@
 		<type>template</type>
 		<client>site</client>
 		<version>1.1.2</version>
-		<infourl title="Ruhepol 1.1.2">https://github.com/froemer4773/joomla-template-ruhepol/releases/tag/v1.1.2</infourl>
+		<infourl title="Ruhepol 1.1.2">https://github.com/froemer4773/joomla-template-ruhepol</infourl>
 		<downloads>
-			<downloadurl type="full" format="zip">https://github.com/froemer4773/joomla-template-ruhepol/releases/download/v1.1.2/tpl_ruhepol_1.1.2.zip</downloadurl>
+			<downloadurl type="full" format="zip">https://raw.githubusercontent.com/froemer4773/joomla-template-ruhepol/main/packages/tpl_ruhepol_1.1.2.zip</downloadurl>
 		</downloads>
 		<sha512>3bfbba4b4ef65135011ab613a16445f60af34e780302a94947b3d3cdeb000da6e7e66922235a99b2665612418f42d12ff69bf93a46809e17d7c181a5861c7d7f</sha512>
 		<tags>

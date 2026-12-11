@@ -3,7 +3,7 @@
 Version 1.1.2 · Schriften lokal eingebunden (keine Verbindung zu Google)
 
 ## Installieren
-1. Backend: **System → Installieren → Erweiterungen**, Datei `tpl_ruhepol_1.1.2.zip` hochladen.
+1. Backend: **System → Installieren → Erweiterungen**, Datei `tpl_ruhepol_1.1.2.zip` aus dem Ordner [`packages/`](packages/) hochladen.
 2. Ruhepol wird bei der Installation automatisch Standard-Template. Sonst: **System → Site-Template-Stile**, bei „Ruhepol - Standard“ auf den Stern klicken.
 
 ## Startaufbau bei frischer Installation (ab 1.1.0)
@@ -70,5 +70,5 @@ Ab Version 1.1.2 meldet sich das Template bei Joomla mit einem Update-Server. Ne
 
 Neue Version veröffentlichen:
 1. `<version>` in `template/templateDetails.xml` erhöhen
-2. `./release.sh` ausführen (baut `dist/tpl_ruhepol_<version>.zip` und aktualisiert `updates/ruhepol.xml`)
-3. Committen, pushen und auf GitHub ein Release `v<version>` mit dem ZIP als Datei anlegen
+2. `./release.sh` ausführen (baut das ZIP nach `packages/` und aktualisiert `updates/ruhepol.xml`)
+3. Committen und pushen. Fertig: Joomla-Seiten sehen das Update beim nächsten Prüfen.
