@@ -1,0 +1,75 @@
+{
+  "$schema": "https://developer.joomla.org/schemas/json-schema/web_assets.json",
+  "name": "ruhepol",
+  "version": "1.1.0",
+  "description": "Assets des Templates Ruhepol",
+  "license": "GPL-2.0-or-later",
+  "assets": [
+    {
+      "name": "template.ruhepol.fonts",
+      "description": "Lokal eingebundene Schriften (Antic, Athiti, Barlow, Caveat), keine Verbindung zu Google.",
+      "type": "style",
+      "uri": "fonts.css"
+    },
+    {
+      "name": "template.ruhepol",
+      "type": "style",
+      "uri": "template.css",
+      "dependencies": ["template.ruhepol.fonts"]
+    },
+    {
+      "name": "template.active",
+      "description": "A dummy asset to allow extensions to use it as a dependency to the active template.",
+      "type": "style",
+      "uri": "",
+      "dependencies": ["template.ruhepol"]
+    },
+    {
+      "name": "template.active.language",
+      "description": "An asset to allow language specific css, eg 'language/[lang-CODE]/[lang-CODE].css', to use it as a dependency to the active template",
+      "type": "style",
+      "uri": "",
+      "class": "LangActiveAssetItem",
+      "dependencies": ["template.active"]
+    },
+    {
+      "name": "template.user",
+      "description": "Eigene CSS-Anpassungen: media/templates/site/ruhepol/css/user.css anlegen.",
+      "type": "style",
+      "uri": "user.css",
+      "weight": 500,
+      "dependencies": ["template.active", "template.active.language"]
+    },
+    {
+      "name": "template.offline",
+      "type": "style",
+      "uri": "offline.css",
+      "dependencies": ["template.ruhepol"]
+    },
+    {
+      "name": "template.ruhepol",
+      "type": "script",
+      "uri": "template.js",
+      "attributes": { "defer": true }
+    },
+    {
+      "name": "template.active",
+      "description": "A dummy asset to allow extensions to use it as a dependency to the active template.",
+      "type": "script",
+      "uri": "",
+      "dependencies": ["template.ruhepol"]
+    },
+    {
+      "name": "template.user",
+      "description": "Eigenes JavaScript: media/templates/site/ruhepol/js/user.js anlegen.",
+      "type": "script",
+      "uri": "user.js",
+      "dependencies": ["template.active"]
+    },
+    {
+      "name": "fontawesome",
+      "type": "style",
+      "uri": "system/joomla-fontawesome.min.css"
+    }
+  ]
+}
