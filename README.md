@@ -57,7 +57,7 @@ CSS in `media/templates/site/ruhepol/css/user.css`, JavaScript in `.../js/user.j
 Template: GPL 2 oder später. Schriften Antic, Athiti, Barlow, Caveat: SIL Open Font License 1.1 (Dateien in `media/.../fonts`).
 
 ## Stand der Prüfung
-PHP-Syntax, XML, Sprachdateien und Darstellung (Desktop und Handy) sind geprüft, mit nachgebauter Joomla-Ausgabe. Die Template-Darstellung läuft bereits auf einer Joomla-6-Seite. **Der Startaufbau (Installationsskript, ab 1.1.0) ist noch nicht auf einer frischen Joomla-6-Installation getestet.**
+PHP-Syntax, XML, Sprachdateien und Darstellung (Desktop und Handy) sind geprüft, mit nachgebauter Joomla-Ausgabe. Die Template-Darstellung läuft bereits auf einer Joomla-6-Seite. Der Startaufbau ist auf einer frischen Joomla-6-Installation getestet.
 
 ## Aus dem Quellcode bauen
 ```sh
