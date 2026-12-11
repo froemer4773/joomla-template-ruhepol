@@ -1,13 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <extension type="template" client="site" method="upgrade">
 	<name>ruhepol</name>
-	<version>1.1.1</version>
+	<version>1.1.2</version>
 	<creationDate>2026-12</creationDate>
 	<author>Frank</author>
 	<copyright>(C) 2026</copyright>
 	<license>GNU General Public License version 2 or later; see LICENSE.txt</license>
 	<description>TPL_RUHEPOL_XML_DESCRIPTION</description>
 	<inheritable>1</inheritable>
+	<updateservers>
+		<server type="extension" priority="1" name="Ruhepol Template">https://raw.githubusercontent.com/froemer4773/joomla-template-ruhepol/main/updates/ruhepol.xml</server>
+	</updateservers>
 	<scriptfile>script.php</scriptfile>
 	<files>
 		<filename>component.php</filename>
