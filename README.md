@@ -1,9 +1,9 @@
 # Ruhepol – Joomla-6-Template für Yoga- und Physiostudios
 
-Version 1.1.0 · Schriften lokal eingebunden (keine Verbindung zu Google)
+Version 1.1.1 · Schriften lokal eingebunden (keine Verbindung zu Google)
 
 ## Installieren
-1. Backend: **System → Installieren → Erweiterungen**, Datei `tpl_ruhepol_1.1.0.zip` hochladen.
+1. Backend: **System → Installieren → Erweiterungen**, Datei `tpl_ruhepol_1.1.1.zip` hochladen.
 2. Ruhepol wird bei der Installation automatisch Standard-Template. Sonst: **System → Site-Template-Stile**, bei „Ruhepol - Standard“ auf den Stern klicken.
 
 ## Startaufbau bei frischer Installation (ab 1.1.0)
@@ -63,4 +63,4 @@ PHP-Syntax, XML, Sprachdateien und Darstellung (Desktop und Handy) sind geprüft
 ```sh
 ./build.sh   # erzeugt dist/tpl_ruhepol_<version>.zip
 ```
-Vorschau: `template/template_preview.png`
+Vorschau: `template/media/images/template_preview.png`

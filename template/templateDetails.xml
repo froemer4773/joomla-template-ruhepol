@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <extension type="template" client="site" method="upgrade">
 	<name>ruhepol</name>
-	<version>1.1.0</version>
+	<version>1.1.1</version>
 	<creationDate>2026-12</creationDate>
 	<author>Frank</author>
 	<copyright>(C) 2026</copyright>
@@ -17,8 +17,6 @@
 		<filename>offline.php</filename>
 		<filename>script.php</filename>
 		<filename>templateDetails.xml</filename>
-		<filename>template_preview.png</filename>
-		<filename>template_thumbnail.png</filename>
 		<filename>LICENSE.txt</filename>
 		<folder>includes</folder>
 	</files>
