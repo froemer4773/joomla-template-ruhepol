@@ -94,7 +94,7 @@ $bodyClass = 'site ' . $option
     </header>
 
     <?php if ($showHero) : ?>
-        <div class="rp-hero rp-overlay-<?php echo $heroOverlay; ?><?php echo $heroImage !== '' ? ' has-image' : ''; ?>"<?php echo $heroStyle; ?>>
+        <div class="rp-hero rp-overlay-<?php echo $heroOverlay; ?><?php echo $heroImage !== '' ? ' has-image' : ''; ?><?php echo $heroImage !== '' && $params->get('heroFixed', 1) ? ' is-fixed' : ''; ?>"<?php echo $heroStyle; ?>>
             <?php if ($this->countModules('hero', true)) : ?>
                 <jdoc:include type="modules" name="hero" style="none" />
             <?php else : ?>
