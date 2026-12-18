@@ -1,0 +1,74 @@
+# Ruhepol für Helix Ultimate
+
+Ein Versuch: das ruhige Ruhepol-Aussehen auf dem Template **Helix Ultimate 2.2.11** (JoomShaper),
+ohne Helix zu verändern. Aufbau, Handy-Menü (Umschaltung bei 992 px) und Layout bleiben Helix-Standard.
+Das eigentliche Ruhepol-Template in `template/` wird hiervon nicht berührt. Gefällt Helix nicht,
+kann dieser Ordner einfach gelöscht werden.
+
+## Inhalt
+
+| Datei | Wozu |
+| --- | --- |
+| `ruhepol-helix-einstellungen.json` | Helix-Einstellungen zum Import: Ruhepol-Farben, Breite 1130 px, Kopfhöhe, Text-Logo, Copyright, Google-Schriften aus |
+| `paket/` | Joomla-Dateipaket: lokale Schriften (Antic, Athiti, Barlow, Caveat) nach `media/ruhepol_helix/fonts/`, `ruhepol-helix.css` nach `templates/shaper_helixultimate/css/custom/` |
+| `paket/script.php` | kopiert beim Installieren die Module aus den Ruhepol-Positionen in die Helix-Positionen (nur wenn diese noch leer sind; Originale bleiben) und legt ein Footer-Logo-Modul an |
+| `ANLEITUNG-PROD.md` | Schritt-für-Schritt-Umstellung der Live-Seite inkl. Rückweg |
+| `build.sh` | baut `dist/file_ruhepol_helix_<version>.zip`, Schriften kommen aus `template/media/fonts` |
+| `einstellungen-erzeugen.py` | erzeugt die JSON neu aus der `options.json` von Helix |
+
+## Einrichten (DEV-Seite)
+
+1. Sicherung der Seite anlegen.
+2. **System > Erweiterungen installieren**: `file_ruhepol_helix_0.3.0.zip` hochladen.
+3. **System > Site-Templates-Stile**: den Helix-Stil kopieren (Kopieren-Knopf). Mit der Kopie weiterarbeiten.
+4. Kopie öffnen > **Erweitert > Import/Export > Import**: `ruhepol-helix-einstellungen.json` wählen.
+   Achtung: Der Import ersetzt *alle* Einstellungen dieses Stils.
+5. In der Kopie anpassen: Logo (Basis > Logo, Typ „Bild“ und Datei wählen), Copyright-Text, unter
+   Menü das richtige Hauptmenü, falls es nicht `mainmenu` heißt.
+6. Footer-Module den Positionen `bottom1` bis `bottom4` zuweisen. Footer-Logo: neues Modul
+   „Eigener Inhalt“, Titel verbergen, Logo im Editor mit Breite 150 einfügen, Position `bottom4`,
+   Menüzuweisung „Auf allen Seiten“.
+7. Hero-Bild je Seite: am Menüpunkt Reiter „Seitentitel“ (Helix) einschalten, Bild, Titel und Untertitel setzen.
+8. Kopie als Standard setzen und ansehen. Joomla-Cache leeren, falls etwas nicht erscheint.
+
+## Version 0.3.0
+
+- Modul-Kopie aus den Ruhepol-Positionen (siehe `ANLEITUNG-PROD.md`, Tabelle in Schritt 3)
+- Ein Ruhepol-Menümodul auf der Position `menu` wird unter Helix ausgeblendet (sonst doppeltes Menü)
+
+## Eigene Anpassungen
+
+Das Paket-CSS liegt in `css/custom/`. Helix lädt diesen Ordner automatisch nach seinem eigenen CSS
+und vor dem Feld **Benutzerdefinierter Code > Eigenes CSS**. Eine Regel dort gewinnt, wenn sie denselben
+Selektor wie im Paket nutzt, zum Beispiel `.sp-page-title { padding: 100px 0; }` für einen höheren Hero.
+
+## Update von 0.1.0 auf 0.2.0
+
+1. `file_ruhepol_helix_0.3.0.zip` installieren (über die alte Version).
+2. Im Helix-Stil unter **Benutzerdefinierter Code** das Feld **„Vor &lt;/head&gt;“ leeren** (dort stand der
+   Verweis aus 0.1.0, der das CSS sonst ein zweites Mal und zu spät lädt). Nicht neu importieren,
+   sonst gehen eigene Einstellungen wie Logo verloren.
+3. Eine eigene Hero-Zeile im Eigenen CSS kann weg, 0.2.0 bringt 60 px Abstand mit.
+4. Cache leeren.
+
+## Bewusst Helix-Standard
+
+- Handy-Menü und Burger-Symbol (auch am Desktop), Umschaltung bei 992 px
+- Kein Startaufbau, keine Ruhepol-Schalter
+
+Ausgeschaltet gegenüber der Helix-Vorgabe: Suche und Anmelden im Kopf, Social-Icons und Kontakt-Leiste
+oben, Teilen-Knöpfe am Beitrag, fester Kopf, „Nach oben“-Knopf. Alles lässt sich im Helix-Backend wieder einschalten.
+
+## Bekannte Grenzen
+
+- Der Hero (Seitentitel-Bild) ist 60 px oben und unten hoch, das Bild scrollt mit. Ohne Bild zeigt er
+  einen ruhigen Farbverlauf wie Ruhepol.
+- Ob ein Helix-Update den Ordner `css/custom/` stehen lässt, ist ungetestet. Notfalls das Paket neu installieren.
+- Getestet mit Joomla 6.2.2 und Helix Ultimate 2.2.11 auf einer frischen Testinstallation.
+
+## Lizenz und Herkunft
+
+Helix Ultimate ist **nicht** enthalten und wird separat von JoomShaper installiert. CSS und Paket:
+GPLv2 oder später (`../LICENSE`). Die Einstellungsdatei ist aus der `options.json` von Helix Ultimate
+(JoomShaper, GPLv2 oder später) abgeleitet. Schriften: SIL Open Font License 1.1, Lizenztexte in
+`template/media/fonts/OFL-*.txt`. Details und Quellen: `HINWEISE.txt` (liegt auch im ZIP).
