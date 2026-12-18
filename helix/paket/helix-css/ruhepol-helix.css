@@ -1,5 +1,5 @@
 /*
- * Ruhepol für Helix Ultimate (Test, 0.2.0)
+ * Ruhepol für Helix Ultimate (0.3.0)
  * Legt das ruhige Ruhepol-Aussehen über den Helix-Standard. Aufbau, Handy-Menü (ab 992 px)
  * und Layout bleiben Helix. Farben kommen aus der Helix-Einstellung „Eigener Stil“,
  * hier stehen nur Schriften und Details, die Helix nicht als Einstellung hat.
@@ -77,6 +77,9 @@ blockquote { border-inline-start: 3px solid var(--rp-accent); padding: 4px 0 4px
 #sp-header { box-shadow: none; }
 #sp-header.header-sticky { box-shadow: 0 6px 14px rgba(0, 0, 0, .06); }
 #sp-header .logo a { text-decoration: none; }
+/* Ruhepol zeigt sein Hauptmenü als Modul auf der Position „menu“. Helix hat dieselbe
+   Position im Kopf, baut sein Menü aber selbst. Ein Menü-Modul dort wäre doppelt. */
+#sp-menu .sp-module:has(.mod-menu) { display: none; }
 .sp-megamenu-parent > li > a, .sp-megamenu-parent > li > span {
   font: 400 19px/1.2 var(--rp-font); text-decoration: none; padding: 0 clamp(10px, 1.6vw, 25px);
 }

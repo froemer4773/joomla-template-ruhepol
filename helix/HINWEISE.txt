@@ -24,4 +24,5 @@ Inhalt und Lizenzen
               Quelle: https://github.com/google/fonts/tree/main/ofl/barlow
     Caveat  – Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat)
               Quelle: https://github.com/google/fonts/tree/main/ofl/caveat
-- Keine Bilder, kein JavaScript, kein PHP.
+- script.php: eigenes Werk, GPLv2 oder später (kopiert beim Installieren Module in die Helix-Positionen).
+- Keine Bilder, kein JavaScript.

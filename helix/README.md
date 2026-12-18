@@ -1,4 +1,4 @@
-# Ruhepol für Helix Ultimate (Test)
+# Ruhepol für Helix Ultimate
 
 Ein Versuch: das ruhige Ruhepol-Aussehen auf dem Template **Helix Ultimate 2.2.11** (JoomShaper),
 ohne Helix zu verändern. Aufbau, Handy-Menü (Umschaltung bei 992 px) und Layout bleiben Helix-Standard.
@@ -11,13 +11,15 @@ kann dieser Ordner einfach gelöscht werden.
 | --- | --- |
 | `ruhepol-helix-einstellungen.json` | Helix-Einstellungen zum Import: Ruhepol-Farben, Breite 1130 px, Kopfhöhe, Text-Logo, Copyright, Google-Schriften aus |
 | `paket/` | Joomla-Dateipaket: lokale Schriften (Antic, Athiti, Barlow, Caveat) nach `media/ruhepol_helix/fonts/`, `ruhepol-helix.css` nach `templates/shaper_helixultimate/css/custom/` |
+| `paket/script.php` | kopiert beim Installieren die Module aus den Ruhepol-Positionen in die Helix-Positionen (nur wenn diese noch leer sind; Originale bleiben) und legt ein Footer-Logo-Modul an |
+| `ANLEITUNG-PROD.md` | Schritt-für-Schritt-Umstellung der Live-Seite inkl. Rückweg |
 | `build.sh` | baut `dist/file_ruhepol_helix_<version>.zip`, Schriften kommen aus `template/media/fonts` |
 | `einstellungen-erzeugen.py` | erzeugt die JSON neu aus der `options.json` von Helix |
 
 ## Einrichten (DEV-Seite)
 
 1. Sicherung der Seite anlegen.
-2. **System > Erweiterungen installieren**: `file_ruhepol_helix_0.2.0.zip` hochladen.
+2. **System > Erweiterungen installieren**: `file_ruhepol_helix_0.3.0.zip` hochladen.
 3. **System > Site-Templates-Stile**: den Helix-Stil kopieren (Kopieren-Knopf). Mit der Kopie weiterarbeiten.
 4. Kopie öffnen > **Erweitert > Import/Export > Import**: `ruhepol-helix-einstellungen.json` wählen.
    Achtung: Der Import ersetzt *alle* Einstellungen dieses Stils.
@@ -29,6 +31,11 @@ kann dieser Ordner einfach gelöscht werden.
 7. Hero-Bild je Seite: am Menüpunkt Reiter „Seitentitel“ (Helix) einschalten, Bild, Titel und Untertitel setzen.
 8. Kopie als Standard setzen und ansehen. Joomla-Cache leeren, falls etwas nicht erscheint.
 
+## Version 0.3.0
+
+- Modul-Kopie aus den Ruhepol-Positionen (siehe `ANLEITUNG-PROD.md`, Tabelle in Schritt 3)
+- Ein Ruhepol-Menümodul auf der Position `menu` wird unter Helix ausgeblendet (sonst doppeltes Menü)
+
 ## Eigene Anpassungen
 
 Das Paket-CSS liegt in `css/custom/`. Helix lädt diesen Ordner automatisch nach seinem eigenen CSS
@@ -37,7 +44,7 @@ Selektor wie im Paket nutzt, zum Beispiel `.sp-page-title { padding: 100px 0; }`
 
 ## Update von 0.1.0 auf 0.2.0
 
-1. `file_ruhepol_helix_0.2.0.zip` installieren (über die alte Version).
+1. `file_ruhepol_helix_0.3.0.zip` installieren (über die alte Version).
 2. Im Helix-Stil unter **Benutzerdefinierter Code** das Feld **„Vor &lt;/head&gt;“ leeren** (dort stand der
    Verweis aus 0.1.0, der das CSS sonst ein zweites Mal und zu spät lädt). Nicht neu importieren,
    sonst gehen eigene Einstellungen wie Logo verloren.
