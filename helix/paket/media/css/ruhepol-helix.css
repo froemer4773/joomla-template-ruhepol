@@ -1,0 +1,206 @@
+/*
+ * Ruhepol für Helix Ultimate (Test, 0.1.0)
+ * Legt das ruhige Ruhepol-Aussehen über den Helix-Standard. Aufbau, Handy-Menü (ab 992 px)
+ * und Layout bleiben Helix. Farben kommen aus der Helix-Einstellung „Eigener Stil“,
+ * hier stehen nur Schriften und Details, die Helix nicht als Einstellung hat.
+ * Schriften lokal (DSGVO), SIL Open Font License 1.1, siehe ../fonts/OFL-*.txt
+ */
+
+/* ---------- Schriften ---------- */
+@font-face{font-family:'Antic';font-style:normal;font-weight:400;font-display:swap;src:url('../fonts/antic-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Athiti';font-style:normal;font-weight:400;font-display:swap;src:url('../fonts/athiti-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Athiti';font-style:normal;font-weight:400;font-display:swap;src:url('../fonts/athiti-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:400;font-display:swap;src:url('../fonts/barlow-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:400;font-display:swap;src:url('../fonts/barlow-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Caveat';font-style:normal;font-weight:700;font-display:swap;src:url('../fonts/caveat-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Caveat';font-style:normal;font-weight:700;font-display:swap;src:url('../fonts/caveat-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+
+:root {
+  --rp-primary: #274E13;
+  --rp-accent: #D5A6BD;
+  --rp-footer-line: #787878;
+  --rp-line: rgba(0, 0, 0, .14);
+  --rp-soft: rgba(0, 0, 0, .72);
+  --rp-field: rgba(255, 255, 255, .55);
+  --rp-radius: 7px;
+  --rp-shadow: 5px 5px 5px rgba(0, 0, 0, .6);
+  --rp-font: "Antic", "Segoe UI", system-ui, sans-serif;
+  --rp-font-title: "Athiti", "Antic", system-ui, sans-serif;
+  --rp-font-hand: "Caveat", "Segoe Print", cursive;
+  --rp-font-caps: "Barlow", "Antic", system-ui, sans-serif;
+  /* Bootstrap 5 von Helix auf Ruhepol-Werte */
+  --bs-body-font-family: var(--rp-font);
+  --bs-border-radius: var(--rp-radius);
+  --bs-link-color-rgb: 39, 78, 19;
+  --bs-primary: #274E13;
+  --bs-primary-rgb: 39, 78, 19;
+}
+
+/* ---------- Typografie ---------- */
+body { font: 16px/1.4 var(--rp-font); }
+h1, h2, h3, h4, h5, h6 { font-family: var(--rp-font); line-height: 1.4; }
+h2 { font-size: 24px; font-weight: 700; }
+h3 { font-size: 19px; font-weight: 700; }
+h4, h5, h6 { font-size: 16px; font-weight: 700; }
+a { text-decoration: underline; text-underline-offset: 3px; }
+a:hover, a:focus { text-decoration: underline; }
+hr { height: 2px; border: 0; background: var(--rp-primary); opacity: 1; margin: 28px 0; }
+blockquote { border-inline-start: 3px solid var(--rp-accent); padding: 4px 0 4px 18px; color: var(--rp-soft); }
+:focus-visible { outline: 2px solid var(--rp-primary); outline-offset: 3px; }
+
+/* Seitentitel: grün, zentriert, Athiti */
+.page-header { text-align: center; margin: 0 0 44px; border: 0; padding: 0; }
+.page-header h1, .page-header h2, .com-content-category-blog > h1, .blog-featured > h1, .com-contact > h1 {
+  font: 400 clamp(28px, 3vw, 35px)/1.3 var(--rp-font-title); color: var(--rp-primary); text-align: center; margin: 0;
+}
+
+/* Einzelner Beitrag: Titel wie der Seitentitel */
+.view-article .article-header { text-align: center; margin-bottom: 44px; }
+.view-article .article-header h1 { font: 400 clamp(28px, 3vw, 35px)/1.3 var(--rp-font-title); color: var(--rp-primary); margin: 0; }
+
+/* Blog-Einträge ohne Kartenrahmen, ruhig auf dem Grund */
+.article-list .article, .blog-item.article { border: 0; padding: 0; background: none; box-shadow: none; }
+
+/* Artikel-Überschriften im Blog: ruhig, schwarz */
+.article-header h1, .article-header h2 { font-size: 24px; font-weight: 700; }
+.article-header h1 a, .article-header h2 a { color: inherit; text-decoration: none; }
+.article-header h1 a:hover, .article-header h2 a:hover { color: var(--rp-accent); }
+.article-info { font-size: 13px; color: var(--rp-soft); }
+.article-info a { text-decoration: none; }
+
+/* ---------- Kopf und Menü (Aufbau bleibt Helix) ---------- */
+#sp-header { box-shadow: none; }
+#sp-header.header-sticky { box-shadow: 0 6px 14px rgba(0, 0, 0, .06); }
+#sp-header .logo a { text-decoration: none; }
+.sp-megamenu-parent > li > a, .sp-megamenu-parent > li > span {
+  font: 400 19px/1.2 var(--rp-font); text-decoration: none; padding: 0 clamp(10px, 1.6vw, 25px);
+}
+.sp-megamenu-parent > li:last-child > a { padding-right: 0; }
+.sp-megamenu-parent .sp-dropdown .sp-dropdown-inner {
+  border-radius: 0 0 var(--rp-radius) var(--rp-radius); box-shadow: 0 10px 18px rgba(0, 0, 0, .12);
+}
+.sp-megamenu-parent .sp-dropdown li.sp-menu-item > a { font: 400 17px/1.3 var(--rp-font); text-decoration: none; }
+.offcanvas-menu .offcanvas-inner ul.menu > li > a, .offcanvas-menu .offcanvas-inner ul.menu > li > span {
+  font: 400 19px/1.3 var(--rp-font); text-decoration: none;
+}
+
+/* ---------- Seitentitel-Bild (Helix-Option am Menüpunkt) als ruhiger Hero ---------- */
+.sp-page-title { position: relative; padding: clamp(60px, 12vw, 200px) 0; text-align: center; }
+.sp-page-title::before { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, .12); pointer-events: none; }
+.sp-page-title .container { position: relative; }
+.sp-page-title .sp-page-title-heading {
+  font: 700 clamp(46px, 6vw, 96px)/1.3 var(--rp-font-hand); text-shadow: 0 1px 18px rgba(0, 0, 0, .15);
+}
+.sp-page-title .sp-page-title-sub-heading {
+  margin-top: 14px; color: var(--rp-accent);
+  font: 400 clamp(18px, 3vw, 48px)/1.3 var(--rp-font-caps); text-transform: uppercase; text-wrap: balance;
+}
+
+/* ---------- Bilder ---------- */
+.article-details img:not(.no-shadow), .blog-item img:not(.no-shadow), .item-image img, .rp-img {
+  border-radius: var(--rp-radius); box-shadow: var(--rp-shadow);
+}
+.article-list .article .article-intro-image img, .article-list .article .article-featured-video { border-radius: var(--rp-radius); }
+figcaption { font-size: 13px; color: var(--rp-soft); margin-top: 8px; }
+.featured-article-badge { display: none; }
+
+/* ---------- Buttons: schlanke Outline, Hauptaktion gefüllt ---------- */
+.btn, input[type=submit], input[type=button], .readmore .btn, .button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 0 22px;
+  font: 500 14px/1.2 var(--rp-font-caps); letter-spacing: .08em; text-transform: uppercase;
+  border-radius: var(--rp-radius); box-shadow: none; text-decoration: none;
+  transition: background-color .25s, color .25s, border-color .25s;
+}
+.btn-primary, input[type=submit], input[type=button], .button {
+  background: var(--rp-primary); color: #fff; border: 1px solid var(--rp-primary);
+}
+.btn-primary:hover, .btn-primary:focus-visible, .btn-primary:active, input[type=submit]:hover, input[type=button]:hover, .button:hover {
+  color: #fff; background: color-mix(in srgb, var(--rp-primary) 82%, #fff); border-color: color-mix(in srgb, var(--rp-primary) 82%, #fff);
+}
+.btn-secondary, .btn-outline-primary, .btn-outline-secondary, .btn-light, .readmore .btn {
+  background: transparent; color: var(--rp-primary); border: 1px solid var(--rp-primary);
+}
+.btn-secondary:hover, .btn-secondary:focus-visible, .btn-outline-primary:hover, .btn-outline-primary:focus-visible,
+.btn-outline-secondary:hover, .btn-light:hover, .readmore .btn:hover, .readmore .btn:focus-visible {
+  background: var(--rp-primary); color: #fff; border-color: var(--rp-primary);
+}
+.btn-sm { min-height: 38px; padding: 0 16px; font-size: 13px; }
+.btn-link, .btn-link:hover { background: none; border-color: transparent; color: var(--rp-primary); text-transform: none; letter-spacing: 0; min-height: 0; padding: 0 4px; }
+
+/* ---------- Formulare ---------- */
+label, .control-label { margin-bottom: 6px; }
+#sp-main-body .form-control, #sp-main-body .form-select {
+  max-width: 620px; min-height: 48px; font: 16px/1.4 var(--rp-font); color: inherit;
+  background-color: var(--rp-field); border: 1px solid rgba(0, 0, 0, .3); border-radius: var(--rp-radius); padding: 11px 14px;
+}
+#sp-main-body textarea.form-control { min-height: 140px; }
+#sp-main-body .form-control:focus, #sp-main-body .form-select:focus { box-shadow: none; outline: 2px solid var(--rp-primary); outline-offset: 1px; border-color: transparent; }
+.form-check-input:checked { background-color: var(--rp-primary); border-color: var(--rp-primary); }
+input[type=checkbox], input[type=radio] { accent-color: var(--rp-primary); }
+
+/* ---------- Tabellen: ruhige Linien ----------
+ * Nur Datentabellen mit Kopfzeile. Tabellen ohne <thead> (Layout im Beitrag) bleiben schlicht.
+ */
+table:has(> thead) { --bs-table-bg: transparent; --bs-table-hover-bg: rgba(255, 255, 255, .4); background: transparent; width: 100%; border-collapse: collapse; }
+table:has(> thead) > thead th {
+  font: 500 12px/1.3 var(--rp-font-caps); letter-spacing: .09em; text-transform: uppercase;
+  color: var(--rp-soft); padding: 0 14px 12px; border: 0; border-bottom: 1px solid var(--rp-primary); vertical-align: bottom; background: transparent;
+}
+table:has(> thead) > tbody > tr > th,
+table:has(> thead) > tbody > tr > td { padding: 18px 14px; border: 0; border-bottom: 1px solid var(--rp-line); vertical-align: middle; background: transparent; }
+table:has(> thead) > tbody > tr:hover > * { background: rgba(255, 255, 255, .4); }
+
+/* Termine-Liste (Kursverwaltung com_coursemanager), wie in Ruhepol */
+.cm-datelist .cm-table { font-size: 15px; }
+.cm-datelist .cm-table > tbody > tr > th { font-size: 16px; font-weight: 700; width: 34%; }
+.cm-datelist [data-cm-slots] {
+  display: inline-block; font-size: 13px; padding: 4px 10px; border-radius: 99px; white-space: nowrap;
+  background: color-mix(in srgb, var(--rp-primary) 10%, transparent); color: var(--rp-primary);
+}
+.cm-datelist .cm-table > thead th:nth-child(5),
+.cm-datelist .cm-table > tbody td:nth-child(5) { text-align: end; white-space: nowrap; }
+.cm-datelist span.cm-series-badge { display: inline; background: none; color: var(--rp-soft); font: 400 13px/1.4 var(--rp-font); padding: 0; margin: 0; }
+.cm-datelist div.cm-series-pattern { font-size: 13px; color: var(--rp-soft); }
+.cm-datelist details.cm-sessions summary { color: var(--rp-primary); font-size: 13px; }
+.cm-datelist button.cm-info { color: var(--rp-primary); background: none; box-shadow: none; padding: 0 4px; font-size: 16px; }
+@media (max-width: 40em) {
+  .cm-datelist .cm-table > tbody > tr { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; padding: 16px 0; border-bottom: 1px solid var(--rp-line); }
+  .cm-datelist .cm-table > tbody > tr > th,
+  .cm-datelist .cm-table > tbody > tr > td { display: block; border: 0; padding: 0; width: auto; grid-column: 1 / -1; text-align: start; }
+  .cm-datelist table.cm-table td[data-label]::before { content: none; }
+  .cm-datelist .cm-table > tbody td:nth-child(3) { color: var(--rp-soft); font-size: 14px; }
+  .cm-datelist .cm-table > tbody td:nth-child(4) { grid-column: 1; align-self: center; }
+  .cm-datelist .cm-table > tbody td:nth-child(5) { grid-column: 2; text-align: end; }
+  .cm-datelist .cm-action .btn { width: 100%; }
+}
+
+/* ---------- Seitennavigation, Brotkrumen ---------- */
+.pagination .page-link { min-width: 44px; min-height: 44px; display: grid; place-items: center; border: 0; border-radius: var(--rp-radius); background: none; color: inherit; text-decoration: none; }
+.pagination .page-item.active .page-link { background: var(--rp-primary); color: #fff; }
+.breadcrumb { font-size: 14px; }
+.breadcrumb a { text-decoration: none; }
+
+/* ---------- Footer (Spalten bottom1–4 und Copyright) ---------- */
+#sp-bottom { padding: 28px 0 0; font-size: 13px; text-align: center; }
+#sp-bottom .sp-module { margin-bottom: 28px; }
+#sp-bottom .sp-module .sp-module-title { font: 700 19px/1.4 var(--rp-font); margin: 0 0 14px; }
+#sp-bottom ul { list-style: none; padding: 0; margin: 0; }
+#sp-bottom a, #sp-footer a { text-decoration: none; }
+#sp-bottom ul li a, #sp-bottom .menu a { display: inline-block; line-height: 2.4; padding: 0; }
+#sp-footer { font-size: 15px; text-align: center; }
+#sp-footer .container-inner { padding: 16px 0 22px; border-top: 1px solid var(--rp-footer-line); }
+#sp-footer .sp-column { text-align: center !important; }
+
+/* ---------- Kleine Bildschirme ---------- */
+@media (max-width: 600px) {
+  table:has(> thead) > thead th, table:has(> thead) > tbody > tr > * { padding-inline: 6px; }
+  .page-header { margin-bottom: 28px; }
+  .float-start, .float-end { float: none !important; margin: 0 0 16px !important; max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
+
+/* Text-Logo (solange kein Logo-Bild gewählt ist): Handschrift in Waldgrün */
+#sp-header span.logo a { font: 700 clamp(28px, 3.4vw, 44px)/1.1 var(--rp-font-hand); color: var(--rp-primary); text-decoration: none; }
