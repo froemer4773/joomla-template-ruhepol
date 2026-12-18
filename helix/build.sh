@@ -5,7 +5,8 @@ set -e
 cd "$(dirname "$0")"
 VERSION=$(sed -n 's:.*<version>\(.*\)</version>.*:\1:p' paket/ruhepol_helix.xml | head -1)
 TMP=$(mktemp -d)
-cp paket/ruhepol_helix.xml "$TMP/"
+cp paket/ruhepol_helix.xml HINWEISE.txt "$TMP/"
+cp ../LICENSE "$TMP/LICENSE.txt"
 mkdir -p "$TMP/media/fonts" "$TMP/helix-css"
 cp paket/helix-css/*.css "$TMP/helix-css/"
 cp ../template/media/fonts/*.woff2 ../template/media/fonts/OFL-*.txt "$TMP/media/fonts/"

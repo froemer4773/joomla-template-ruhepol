@@ -58,3 +58,10 @@ oben, Teilen-Knöpfe am Beitrag, fester Kopf, „Nach oben“-Knopf. Alles läss
   einen ruhigen Farbverlauf wie Ruhepol.
 - Ob ein Helix-Update den Ordner `css/custom/` stehen lässt, ist ungetestet. Notfalls das Paket neu installieren.
 - Getestet mit Joomla 6.2.2 und Helix Ultimate 2.2.11 auf einer frischen Testinstallation.
+
+## Lizenz und Herkunft
+
+Helix Ultimate ist **nicht** enthalten und wird separat von JoomShaper installiert. CSS und Paket:
+GPLv2 oder später (`../LICENSE`). Die Einstellungsdatei ist aus der `options.json` von Helix Ultimate
+(JoomShaper, GPLv2 oder später) abgeleitet. Schriften: SIL Open Font License 1.1, Lizenztexte in
+`template/media/fonts/OFL-*.txt`. Details und Quellen: `HINWEISE.txt` (liegt auch im ZIP).

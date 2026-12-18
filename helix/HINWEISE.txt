@@ -1,0 +1,27 @@
+Ruhepol für Helix Ultimate – Herkunft und Lizenzen
+==================================================
+
+Dieses Paket enthält NICHT das Template Helix Ultimate. Helix Ultimate (Template und
+System-Plugin) stammt von JoomShaper (https://www.joomshaper.com,
+https://github.com/JoomShaper/helix-ultimate), steht unter GPLv2 oder später und muss
+separat installiert werden. „Helix Ultimate“ und „JoomShaper“ sind Namen von JoomShaper;
+dieses Paket ist kein Produkt von JoomShaper und nicht von JoomShaper geprüft.
+
+Inhalt und Lizenzen
+-------------------
+- ruhepol-helix.css: eigenes Werk (Ruhepol), GNU GPL Version 2 oder später (LICENSE.txt).
+  Verwendet die Klassen- und ID-Namen von Helix Ultimate als Selektoren.
+- ruhepol-helix-einstellungen.json (nur im Repository, nicht im ZIP): abgeleitet aus der
+  Datei templates/shaper_helixultimate/options.json von Helix Ultimate 2.2.11
+  (Copyright JoomShaper, GPLv2 oder später), mit geänderten Werten. GPLv2 oder später.
+- Schriften (WOFF2, Latin und Latin-Ext-Teilmengen von Google Fonts), jeweils
+  SIL Open Font License 1.1, Lizenztext liegt bei (fonts/OFL-*.txt):
+    Antic   – Copyright (c) 2011, Santiago Orozco, Reserved Font Name "Antic"
+              Quelle: https://github.com/google/fonts/tree/main/ofl/antic
+    Athiti  – Copyright (c) 2015, Cadson Demak
+              Quelle: https://github.com/google/fonts/tree/main/ofl/athiti
+    Barlow  – Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
+              Quelle: https://github.com/google/fonts/tree/main/ofl/barlow
+    Caveat  – Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat)
+              Quelle: https://github.com/google/fonts/tree/main/ofl/caveat
+- Keine Bilder, kein JavaScript, kein PHP.
