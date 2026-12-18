@@ -23,7 +23,7 @@ p.update({
  "copyright":"© {year} Studio Name","enabled_copyright":"1","social_share":"0",
  "enable_body_font":"0","enable_h1_font":"0","enable_h2_font":"0","enable_h3_font":"0","enable_h4_font":"0","enable_h5_font":"0","enable_h6_font":"0",
  "enable_navigation_font":"0","enable_custom_font":"0","error_font_load":"0",
- "before_head":'<link rel="stylesheet" href="/media/ruhepol_helix/css/ruhepol-helix.css?v=0.1.0">',
+ "before_head":"",
 })
 json.dump(p, open(sys.argv[2],"w"), ensure_ascii=False, indent=1)
 print(len(p))

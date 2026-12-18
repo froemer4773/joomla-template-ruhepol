@@ -9,28 +9,44 @@ kann dieser Ordner einfach gelöscht werden.
 
 | Datei | Wozu |
 | --- | --- |
-| `ruhepol-helix-einstellungen.json` | Helix-Einstellungen zum Import: Ruhepol-Farben, Breite 1130 px, Kopfhöhe, Text-Logo, Copyright, Google-Schriften aus, Verweis auf die CSS-Datei |
-| `paket/` | Joomla-Dateipaket: lokale Schriften (Antic, Athiti, Barlow, Caveat) und `ruhepol-helix.css`, installiert nach `media/ruhepol_helix/` |
+| `ruhepol-helix-einstellungen.json` | Helix-Einstellungen zum Import: Ruhepol-Farben, Breite 1130 px, Kopfhöhe, Text-Logo, Copyright, Google-Schriften aus |
+| `paket/` | Joomla-Dateipaket: lokale Schriften (Antic, Athiti, Barlow, Caveat) nach `media/ruhepol_helix/fonts/`, `ruhepol-helix.css` nach `templates/shaper_helixultimate/css/custom/` |
 | `build.sh` | baut `dist/file_ruhepol_helix_<version>.zip`, Schriften kommen aus `template/media/fonts` |
 | `einstellungen-erzeugen.py` | erzeugt die JSON neu aus der `options.json` von Helix |
 
 ## Einrichten (DEV-Seite)
 
 1. Sicherung der Seite anlegen.
-2. **System > Erweiterungen installieren**: `file_ruhepol_helix_0.1.0.zip` hochladen.
+2. **System > Erweiterungen installieren**: `file_ruhepol_helix_0.2.0.zip` hochladen.
 3. **System > Site-Templates-Stile**: den Helix-Stil kopieren (Kopieren-Knopf). Mit der Kopie weiterarbeiten.
 4. Kopie öffnen > **Erweitert > Import/Export > Import**: `ruhepol-helix-einstellungen.json` wählen.
    Achtung: Der Import ersetzt *alle* Einstellungen dieses Stils.
 5. In der Kopie anpassen: Logo (Basis > Logo, Typ „Bild“ und Datei wählen), Copyright-Text, unter
    Menü das richtige Hauptmenü, falls es nicht `mainmenu` heißt.
-6. Footer-Module den Positionen `bottom1` bis `bottom4` zuweisen.
+6. Footer-Module den Positionen `bottom1` bis `bottom4` zuweisen. Footer-Logo: neues Modul
+   „Eigener Inhalt“, Titel verbergen, Logo im Editor mit Breite 150 einfügen, Position `bottom4`,
+   Menüzuweisung „Auf allen Seiten“.
 7. Hero-Bild je Seite: am Menüpunkt Reiter „Seitentitel“ (Helix) einschalten, Bild, Titel und Untertitel setzen.
 8. Kopie als Standard setzen und ansehen. Joomla-Cache leeren, falls etwas nicht erscheint.
+
+## Eigene Anpassungen
+
+Das Paket-CSS liegt in `css/custom/`. Helix lädt diesen Ordner automatisch nach seinem eigenen CSS
+und vor dem Feld **Benutzerdefinierter Code > Eigenes CSS**. Eine Regel dort gewinnt, wenn sie denselben
+Selektor wie im Paket nutzt, zum Beispiel `.sp-page-title { padding: 100px 0; }` für einen höheren Hero.
+
+## Update von 0.1.0 auf 0.2.0
+
+1. `file_ruhepol_helix_0.2.0.zip` installieren (über die alte Version).
+2. Im Helix-Stil unter **Benutzerdefinierter Code** das Feld **„Vor &lt;/head&gt;“ leeren** (dort stand der
+   Verweis aus 0.1.0, der das CSS sonst ein zweites Mal und zu spät lädt). Nicht neu importieren,
+   sonst gehen eigene Einstellungen wie Logo verloren.
+3. Eine eigene Hero-Zeile im Eigenen CSS kann weg, 0.2.0 bringt 60 px Abstand mit.
+4. Cache leeren.
 
 ## Bewusst Helix-Standard
 
 - Handy-Menü und Burger-Symbol (auch am Desktop), Umschaltung bei 992 px
-- Seitentitel-Bild mit Helix-eigenem `background-attachment: fixed` (steht auf iPhone/iPad nicht still)
 - Kein Startaufbau, keine Ruhepol-Schalter
 
 Ausgeschaltet gegenüber der Helix-Vorgabe: Suche und Anmelden im Kopf, Social-Icons und Kontakt-Leiste
@@ -38,6 +54,7 @@ oben, Teilen-Knöpfe am Beitrag, fester Kopf, „Nach oben“-Knopf. Alles läss
 
 ## Bekannte Grenzen
 
-- Der Verweis auf die CSS-Datei ist absolut (`/media/ruhepol_helix/...`). Läuft Joomla in einem
-  Unterordner, muss er unter Benutzerdefinierter Code > „Vor &lt;/head&gt;“ angepasst werden.
+- Der Hero (Seitentitel-Bild) ist 60 px oben und unten hoch, das Bild scrollt mit. Ohne Bild zeigt er
+  einen ruhigen Farbverlauf wie Ruhepol.
+- Ob ein Helix-Update den Ordner `css/custom/` stehen lässt, ist ungetestet. Notfalls das Paket neu installieren.
 - Getestet mit Joomla 6.2.2 und Helix Ultimate 2.2.11 auf einer frischen Testinstallation.

@@ -135,5 +135,5 @@
  "enable_h5_font": "0",
  "enable_h6_font": "0",
  "enable_custom_font": "0",
- "before_head": "<link rel=\"stylesheet\" href=\"/media/ruhepol_helix/css/ruhepol-helix.css?v=0.1.0\">"
+ "before_head": ""
 }
