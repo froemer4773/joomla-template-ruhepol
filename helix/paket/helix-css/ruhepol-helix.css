@@ -1,5 +1,5 @@
 /*
- * Ruhepol für Helix Ultimate (0.3.0)
+ * Ruhepol für Helix Ultimate (0.3.1)
  * Legt das ruhige Ruhepol-Aussehen über den Helix-Standard. Aufbau, Handy-Menü (ab 992 px)
  * und Layout bleiben Helix. Farben kommen aus der Helix-Einstellung „Eigener Stil“,
  * hier stehen nur Schriften und Details, die Helix nicht als Einstellung hat.
@@ -209,6 +209,9 @@ table:has(> thead) > tbody > tr:hover > * { background: rgba(255, 255, 255, .4);
 #sp-footer { font-size: 15px; text-align: center; }
 #sp-footer .container-inner { padding: 16px 0 22px; border-top: 1px solid var(--rp-footer-line); }
 #sp-footer .sp-column { text-align: center !important; }
+/* Bilder im Footer (z. B. Logo in bottom4) mittig. Helix setzt alle Bilder auf display:block,
+   dort wirkt text-align nicht; am Handy stand das Logo deshalb links. */
+#sp-bottom .sp-module-content img { margin-inline: auto; }
 
 /* ---------- Kleine Bildschirme ---------- */
 @media (max-width: 600px) {
