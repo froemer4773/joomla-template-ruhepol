@@ -5,7 +5,7 @@ Ruhepol bleibt dabei installiert und unverändert. Bis Schritt 9 sehen Besucher 
 
 **Du brauchst:**
 - Helix Ultimate 2.2.11 (dieselbe Version wie auf DEV), Download bei JoomShaper
-- `file_ruhepol_helix_0.3.0.zip`
+- `file_ruhepol_helix_0.3.1.zip`
 - `ruhepol-helix-einstellungen.json`
 - Logo, Favicon und Hero-Bilder (liegen schon in der Medienverwaltung, wenn Ruhepol sie nutzt)
 
@@ -25,7 +25,7 @@ Plane etwa 45 Minuten ein, am besten zu einer ruhigen Zeit.
 
 ## 3. Ruhepol-für-Helix-Paket installieren
 
-1. **System > Erweiterungen installieren**: `file_ruhepol_helix_0.3.0.zip` hochladen.
+1. **System > Erweiterungen installieren**: `file_ruhepol_helix_0.3.1.zip` hochladen.
 2. Die Meldung lesen. Erwartet wird zum Beispiel:
    „7 Module in die Helix-Positionen kopiert und ein Footer-Logo-Modul angelegt. Die Originale für Ruhepol bleiben unverändert.“
 
