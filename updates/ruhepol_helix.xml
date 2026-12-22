@@ -6,12 +6,12 @@
 		<element>ruhepol_helix</element>
 		<type>file</type>
 		<client>site</client>
-		<version>0.4.4</version>
-		<infourl title="Ruhepol für Helix Ultimate 0.4.4">https://github.com/froemer4773/joomla-template-ruhepol</infourl>
+		<version>0.4.5</version>
+		<infourl title="Ruhepol für Helix Ultimate 0.4.5">https://github.com/froemer4773/joomla-template-ruhepol</infourl>
 		<downloads>
-			<downloadurl type="full" format="zip">https://raw.githubusercontent.com/froemer4773/joomla-template-ruhepol/main/packages/file_ruhepol_helix_0.4.4.zip</downloadurl>
+			<downloadurl type="full" format="zip">https://raw.githubusercontent.com/froemer4773/joomla-template-ruhepol/main/packages/file_ruhepol_helix_0.4.5.zip</downloadurl>
 		</downloads>
-		<sha512>6ef078c271c9f523b03dd1df618cb670f0fcd0ea818edf6352de82716f50bd6b63d65875895e515c587c23a97cb64dff5d9cd8036730bef7a711d1c1b89c7005</sha512>
+		<sha512>bc802b517de5a43af809c5ba7a99a2d3805369cf77b87c410311aafdcf271a6013acdd398af7d396942af9b92f2999a434dfd01ecfd2720619a32fbd1804f348</sha512>
 		<tags>
 			<tag>stable</tag>
 		</tags>
