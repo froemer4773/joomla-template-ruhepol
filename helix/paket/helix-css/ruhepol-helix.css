@@ -1,5 +1,5 @@
 /*
- * Ruhepol für Helix Ultimate (0.4.3)
+ * Ruhepol für Helix Ultimate (0.4.4)
  * Legt das ruhige Ruhepol-Aussehen über den Helix-Standard. Aufbau, Handy-Menü (ab 992 px)
  * und Layout bleiben Helix. Farben kommen aus der Helix-Einstellung „Eigener Stil“,
  * hier stehen nur Schriften und Details, die Helix nicht als Einstellung hat.
@@ -352,8 +352,8 @@ body.site #sp-main-body .article-details p:not(blockquote p),
 body.site #sp-main-body .article-details li { font-size: clamp(20px, 2.1vw, 25px); line-height: 1.6; }
 body.site #sp-main-body .item-content strong,
 body.site #sp-main-body .article-details strong { color: #000 !important; font-weight: 600; }
-body.site #sp-main-body .item-content a:not(.btn):not(.readmore a),
-body.site #sp-main-body .article-details a:not(.btn):not(.readmore a) { color: var(--rp-primary) !important; }
+body.site #sp-main-body .item-content a:not(.btn):not(.rp-cta):not(.readmore a),
+body.site #sp-main-body .article-details a:not(.btn):not(.rp-cta):not(.readmore a) { color: var(--rp-primary) !important; }
 
 /* 9. Startseite: Einleitung (Text über der Joomla-Weiterlesen-Linie) zentriert, Knopf als Pill */
 body.view-featured .blog-featured .item-content { max-width: 820px; margin: 0 auto; text-align: center; }
@@ -404,4 +404,39 @@ body.view-featured .blog-featured .article-intro-image img { display: block; wid
 }
 @media (min-width: 1400px) {
   body.view-featured .blog-featured .article-intro-image img { aspect-ratio: 3 / 4; }
+}
+
+/* 12. Call-to-Action (0.4.4). Zwei Wege, beide ohne Skript und im Editor pflegbar:
+       a) Ankündigungsband: Modul „Eigenes Modul“ auf Position content-top, CSS-Klasse Modul: rp-band.
+          Erste Zeile = Ankündigung, ein Link darunter wird von selbst zum Knopf.
+       b) Knopf im Beitrag: Link mit der Klasse rp-cta, in einem eigenen Absatz. */
+:root { --rp-cta-bg: #274E13; --rp-cta-text: #FFFFFF; --rp-cta-btn: #D5A6BD; --rp-cta-btn-text: #1F1A17; }
+
+/* a) Band: schließt oben bündig mit der Inhaltskarte ab (gleiche Innenabstände wie Block 7) */
+body.site #sp-component .sp-module.rp-band {
+  margin: calc(-1 * clamp(28px, 4vw, 56px)) calc(-1 * clamp(20px, 4vw, 64px)) clamp(28px, 4vw, 48px);
+  padding: 22px calc(clamp(20px, 4vw, 64px) + 12px); /* 12 px wie der Text darunter */
+  background: var(--rp-cta-bg); color: var(--rp-cta-text);
+  border: 0; border-radius: 14px 14px 0 0;
+}
+.rp-band .mod-custom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; }
+.rp-band .mod-custom p { margin: 0; font: 700 clamp(30px, 3.4vw, 44px)/1.15 var(--rp-font-hand); color: inherit; text-wrap: balance; }
+.rp-band .mod-custom p:empty { display: none; }
+
+/* Knopf im Band und im Beitrag */
+body.site .rp-band .mod-custom a, body.site #sp-component a.rp-cta {
+  display: inline-block; padding: 16px 32px; border-radius: 999px; text-align: center; text-decoration: none; text-shadow: none;
+  font: 500 17px/1.2 var(--rp-font-caps); letter-spacing: .06em;
+  transition: background-color .25s, color .25s;
+}
+body.site .rp-band .mod-custom a { background: var(--rp-cta-btn); color: var(--rp-cta-btn-text); }
+body.site .rp-band .mod-custom a:hover, body.site .rp-band .mod-custom a:focus-visible { background: #fff; }
+body.site .rp-band .mod-custom a:focus-visible { outline-color: #fff; }
+body.site #sp-component a.rp-cta { background: var(--rp-cta-bg); color: var(--rp-cta-text); font-size: clamp(18px, 1.8vw, 21px); padding: 19px 40px; }
+body.site #sp-component a.rp-cta:hover, body.site #sp-component a.rp-cta:focus-visible { background: var(--rp-text-dark); }
+body.site #sp-component p:has(> a.rp-cta) { clear: both; text-align: center; margin: 28px 0; }
+
+@media (max-width: 767px) {
+  body.site #sp-component .sp-module.rp-band { border-radius: 10px 10px 0 0; text-align: center; }
+  .rp-band .mod-custom { flex-direction: column; }
 }
