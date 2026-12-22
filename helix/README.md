@@ -19,7 +19,7 @@ kann dieser Ordner einfach gelöscht werden.
 ## Einrichten (DEV-Seite)
 
 1. Sicherung der Seite anlegen.
-2. **System > Erweiterungen installieren**: `file_ruhepol_helix_0.4.4.zip` (liegt in `../packages/`) hochladen.
+2. **System > Erweiterungen installieren**: `file_ruhepol_helix_0.4.5.zip` (liegt in `../packages/`) hochladen.
 3. **System > Site-Templates-Stile**: den Helix-Stil kopieren (Kopieren-Knopf). Mit der Kopie weiterarbeiten.
 4. Kopie öffnen > **Erweitert > Import/Export > Import**: `ruhepol-helix-einstellungen.json` wählen.
    Achtung: Der Import ersetzt *alle* Einstellungen dieses Stils.
@@ -42,6 +42,14 @@ Neue Version veröffentlichen:
 1. `<version>` in `paket/ruhepol_helix.xml` erhöhen (und im Kopfkommentar von `paket/helix-css/ruhepol-helix.css`)
 2. Im Hauptordner `./release.sh helix` ausführen (baut das ZIP nach `packages/`, schreibt `updates/ruhepol_helix.xml`)
 3. Committen und nach `main` bringen. Joomla findet das Update beim nächsten Prüfen.
+
+## Version 0.4.5
+
+Listen im Inhalt passen zum Design, ohne Skript und ohne Klasse im Editor. Menüs und Footer bleiben gleich.
+
+- **Listen im Beitrag:** eingerückt, Aufzählung mit Altrosa-Punkten, Nummerierung in Waldgrün
+- **Modul „Beiträge“ im Inhaltsbereich** (z. B. Workshops): jeder Beitrag eine helle Zeile mit Pfeil, so breit wie der Text
+- Farben bei Bedarf im Eigenen CSS über `--rp-list-mark`, `--rp-row-bg`, `--rp-row-bg-hover`
 
 ## Version 0.4.4
 
