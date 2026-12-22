@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <extension type="file" method="upgrade">
 	<name>file_ruhepol_helix</name>
-	<version>0.3.1</version>
+	<version>0.4.1</version>
 	<creationDate>2026-12</creationDate>
 	<author>Frank</author>
 	<copyright>(C) 2026</copyright>

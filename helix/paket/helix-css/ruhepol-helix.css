@@ -1,5 +1,5 @@
 /*
- * Ruhepol für Helix Ultimate (0.3.1)
+ * Ruhepol für Helix Ultimate (0.4.1)
  * Legt das ruhige Ruhepol-Aussehen über den Helix-Standard. Aufbau, Handy-Menü (ab 992 px)
  * und Layout bleiben Helix. Farben kommen aus der Helix-Einstellung „Eigener Stil“,
  * hier stehen nur Schriften und Details, die Helix nicht als Einstellung hat.
@@ -225,3 +225,177 @@ table:has(> thead) > tbody > tr:hover > * { background: rgba(255, 255, 255, .4);
 
 /* Text-Logo (solange kein Logo-Bild gewählt ist): Handschrift in Waldgrün */
 #sp-header span.logo a { font: 700 clamp(28px, 3.4vw, 44px)/1.1 var(--rp-font-hand); color: var(--rp-primary); text-decoration: none; }
+
+/* =====================================================================
+   0.4.0: Bild als Seitenhintergrund (auf DEV am 19.12.2026 erarbeitet)
+   Ein Foto steht fest hinter der ganzen Seite. Header und Inhaltskarte sind
+   hellgrau-milchig, der Footer dunkel-milchig, alles andere durchsichtig.
+   Das Bild kommt aus /images/images/hero.jpg (Medienverwaltung). Ein anderes
+   Bild: Datei dort ersetzen oder unten in --rp-page-bg einen anderen Pfad
+   eintragen (im Feld „Eigenes CSS“ des Stils reicht
+   :root { --rp-page-bg: url("/images/mein-bild.jpg"); } ).
+   ===================================================================== */
+:root {
+  --rp-page-bg: url("/images/images/hero.jpg");
+  --rp-milk-light: rgba(217, 217, 217, .55);  /* Header und Inhaltskarte */
+  --rp-milk-dark: rgba(67, 67, 67, .55);      /* Footer */
+  --rp-text-dark: #1F1A17;                    /* Espresso, Text auf der Karte */
+  --rp-quote: #5E2D46;                        /* dunkles Altrosa, Leitsatz/Zitate */
+  --rp-halo: 0 0 6px rgba(230, 228, 224, .8); /* feiner heller Hof für dunkle Bildstellen */
+}
+
+/* 1. Bild als feste Ebene hinter der ganzen Seite.
+      position:fixed statt background-attachment:fixed, damit es auch auf iPhone/iPad steht. */
+body.site { background: transparent !important; }
+body.site::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: #D9D9D9 var(--rp-page-bg) center center / cover no-repeat;
+  pointer-events: none;
+}
+
+/* 2. Hüllen, Seitentitel und Inhaltsbereich durchsichtig */
+.body-wrapper, .body-innerwrapper, #sp-main,
+#sp-top-bar, #sp-header, #sp-header.header-sticky, .sticky-header-placeholder,
+#sp-section-1, #sp-title, #sp-main-body {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+/* Das Bild im Seitentitel weglassen, es liegt ja schon hinter allem */
+.sp-page-title { background-image: none !important; background-color: transparent !important; }
+.sp-page-title::before { display: none; }
+
+/* 3. Header milchig in der Ursprungsfarbe, bleibt fest stehen; 100 px am PC, 85 px darunter.
+      (Helix rechnet die Option Header-Höhe nicht immer neu, daher hier.) */
+body.site #sp-header, body.site #sp-header.header-sticky {
+  background: var(--rp-milk-light) !important;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+body.site #sp-header, body.site #sp-header .logo { height: 100px; }
+@media (max-width: 991px) { body.site #sp-header, body.site #sp-header .logo { height: 85px; } }
+
+/* 4. Leere Top-Bar ausblenden (sonst 16 px Streifen über dem Header) */
+#sp-top-bar { display: none !important; }
+
+/* 5. Titelbereich 250 px am PC, auf kleineren Geräten anteilig (mind. 180 px) */
+body.site #sp-title .sp-page-title {
+  padding: 16px 0 !important;
+  min-height: clamp(180px, 19.5vw, 250px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+body.site #sp-title .sp-page-title .sp-page-title-heading { font-size: clamp(30px, 4.2vw, 52px); line-height: 1.15; margin: 0; }
+body.site #sp-title .sp-page-title .sp-page-title-sub-heading { font-size: clamp(14px, 1.6vw, 20px); line-height: 1.3; margin: 6px 0 0; }
+/* Kein großer Abstand (Helix: 100 px) zwischen Titelbereich und Inhalt */
+#sp-section-1:has(.sp-page-title) + #sp-main-body { padding-top: 0 !important; }
+
+/* 6. Footer halbtransparent in seiner Ursprungsfarbe, Spalten kompakt (ca. 150 px am PC) */
+body.site #sp-bottom, body.site #sp-footer {
+  background: var(--rp-milk-dark) !important;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+body.site #sp-bottom { padding: 23px 0 13px !important; }
+body.site #sp-bottom .sp-module { margin-bottom: 0; }
+body.site #sp-bottom .sp-module .sp-module-title { font-size: 17px; line-height: 1.3; margin: 0 0 4px; }
+body.site #sp-bottom ul li a, body.site #sp-bottom .menu a { line-height: 1.55; }
+body.site #sp-bottom ul li { padding: 0; margin: 0; }
+body.site #sp-bottom .mod-custom p, body.site #sp-bottom .mod-custom figure { margin: 0; }
+body.site #sp-bottom .mod-custom p span { line-height: 1.45; }
+body.site #sp-bottom .wbk-widget { margin: 0 !important; padding: 0 !important; }
+body.site #sp-bottom .mod-custom img[src*="whatsapp"] { width: 22px; height: 22px; margin: 2px auto; }
+body.site #sp-bottom4 .mod-custom img { width: 96px; }
+@media (max-width: 991.98px) { body.site #sp-bottom .sp-module { margin-bottom: 16px; } }
+
+/* 7. Inhaltskarte: wie der Header (Hellgrau 55 %, weichgezeichnet), 80 % breit, am Handy 94 % */
+body.site #sp-main-body #sp-component > .sp-column {
+  width: min(80vw, 1200px);
+  max-width: none;
+  position: relative; left: 50%; transform: translateX(-50%);
+  background: var(--rp-milk-light);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  border-radius: 14px;
+  padding: clamp(28px, 4vw, 56px) clamp(20px, 4vw, 64px);
+  margin-top: 40px; margin-bottom: 60px;
+}
+@media (max-width: 767px) {
+  body.site #sp-main-body #sp-component > .sp-column { width: 94vw; border-radius: 10px; margin-top: 20px; margin-bottom: 30px; }
+}
+
+/* 8. Schrift im Inhalt: Barlow, groß, Espresso mit feinem hellem Hof
+      (gemessen mind. 8 : 1 im Mittel, der Hof gleicht die dunkelsten Bildstellen aus) */
+body.site #sp-main-body .item-content p:not(blockquote p),
+body.site #sp-main-body .item-content li,
+body.site #sp-main-body .article-details p:not(blockquote p),
+body.site #sp-main-body .article-details li,
+body.site #sp-main-body .article-details h1,
+body.site #sp-main-body .article-details h2,
+body.site #sp-main-body .article-details h3 {
+  font-family: Barlow, "Segoe UI", system-ui, sans-serif !important;
+  color: var(--rp-text-dark) !important;
+  letter-spacing: .01em;
+  text-shadow: var(--rp-halo);
+}
+body.site #sp-main-body .item-content p:not(blockquote p),
+body.site #sp-main-body .item-content li,
+body.site #sp-main-body .article-details p:not(blockquote p),
+body.site #sp-main-body .article-details li { font-size: clamp(20px, 2.1vw, 25px); line-height: 1.6; }
+body.site #sp-main-body .item-content strong,
+body.site #sp-main-body .article-details strong { color: #000 !important; font-weight: 600; }
+body.site #sp-main-body .item-content a:not(.btn):not(.readmore a),
+body.site #sp-main-body .article-details a:not(.btn):not(.readmore a) { color: var(--rp-primary) !important; }
+
+/* 9. Startseite: Einleitung (Text über der Joomla-Weiterlesen-Linie) zentriert, Knopf als Pill */
+body.view-featured .blog-featured .item-content { max-width: 820px; margin: 0 auto; text-align: center; }
+body.view-featured .blog-featured .featured-article-badge { display: none; }
+body.view-featured .blog-featured .readmore { text-align: center; margin: 8px 0 10px; }
+body.site .readmore a {
+  display: inline-block; text-decoration: none; background: transparent;
+  color: var(--rp-text-dark) !important; border: 1px solid var(--rp-text-dark); border-radius: 999px;
+  padding: 12px 30px; font: 500 15px/1 Barlow, system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase;
+  box-shadow: none; text-shadow: none;
+}
+body.site .readmore a:hover, body.site .readmore a:focus-visible { background: var(--rp-text-dark) !important; color: #FFFCF6 !important; }
+body.site .readmore a [class*="icon-"] { display: none; }
+/* Ganze Beitragsseite: gleiche Spaltenbreite, linksbündig */
+body.view-article #sp-component .article-details { max-width: 820px; margin: 0 auto; text-align: left; }
+
+/* 10. Jedes Zitat (Editor-Format „Blockquote“) als Leitsatz: Caveat, dunkles Altrosa.
+       Größe wächst mit der Bildschirmbreite; eine im Editor gesetzte Größe hat Vorrang. */
+#sp-component blockquote { border: 0; margin: 18px auto 28px; padding: 0; text-align: center; background: none; }
+#sp-component blockquote, #sp-component blockquote p {
+  font-family: Caveat, "Segoe Print", cursive; font-weight: 700; line-height: 1.25;
+  font-size: clamp(22px, 2.9vw, 42px);
+  color: var(--rp-quote) !important;
+  text-shadow: 0 0 8px rgba(230, 228, 224, .85);
+  text-wrap: balance;
+}
+#sp-component blockquote p { margin: 0; }
+#sp-component blockquote strong { font-weight: 700; color: inherit; }
+/* Auf der Startseite darf der Leitsatz die ganze Kartenbreite nutzen (eine Zeile am PC) */
+body.view-featured .blog-featured .item-content blockquote {
+  width: calc(min(80vw, 1200px) - 2 * clamp(20px, 4vw, 64px));
+  position: relative; left: 50%; transform: translateX(-50%);
+}
+@media (max-width: 767px) { body.view-featured .blog-featured .item-content blockquote { width: calc(94vw - 40px); } }
+
+/* 11. Einleitungsbild auf der Startseite rechts neben dem Text, am Handy mittig darüber (0.4.1).
+       Das Bild steht im Beitrag unter „Bilder und Links > Einleitungsbild“. */
+body.view-featured .blog-featured .blog-item:has(> .article-intro-image) { display: flow-root; }
+body.view-featured .blog-featured .article-intro-image { float: none; width: min(62%, 240px); margin: 0 auto 24px; border: 0; }
+body.view-featured .blog-featured .article-intro-image img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 100%; border-radius: 12px; }
+@media (min-width: 768px) {
+  body.view-featured .blog-featured .article-intro-image { float: right; width: 32%; max-width: 290px; margin: 8px 0 24px clamp(28px, 4vw, 52px); }
+  body.view-featured .blog-featured .article-intro-image img { aspect-ratio: 2 / 3; }
+  body.view-featured .blog-featured .article-intro-image ~ .item-content { max-width: none; }
+  body.view-featured .blog-featured .article-intro-image ~ .item-content > p { display: flow-root; text-align: left; }
+  body.view-featured .blog-featured .article-intro-image ~ .item-content > blockquote,
+  body.view-featured .blog-featured .article-intro-image ~ .item-content > .readmore { clear: both; }
+}
+@media (min-width: 1400px) {
+  body.view-featured .blog-featured .article-intro-image img { aspect-ratio: 3 / 4; }
+}
