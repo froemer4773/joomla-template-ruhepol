@@ -415,12 +415,12 @@ body.view-featured .blog-featured .article-intro-image img { display: block; wid
 /* a) Band: schließt oben bündig mit der Inhaltskarte ab (gleiche Innenabstände wie Block 7) */
 body.site #sp-component .sp-module.rp-band {
   margin: calc(-1 * clamp(28px, 4vw, 56px)) calc(-1 * clamp(20px, 4vw, 64px)) clamp(28px, 4vw, 48px);
-  padding: 22px calc(clamp(20px, 4vw, 64px) + 12px); /* 12 px wie der Text darunter */
+  padding: 8px calc(clamp(20px, 4vw, 64px) + 12px); /* 12 px wie der Text darunter */
   background: var(--rp-cta-bg); color: var(--rp-cta-text);
   border: 0; border-radius: 14px 14px 0 0;
 }
-.rp-band .mod-custom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; }
-.rp-band .mod-custom p { margin: 0; font: 700 clamp(30px, 3.4vw, 44px)/1.15 var(--rp-font-hand); color: inherit; text-wrap: balance; }
+.rp-band .mod-custom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 32px; }
+.rp-band .mod-custom p { margin: 0; font: 700 clamp(26px, 2.6vw, 32px)/1.15 var(--rp-font-hand); color: inherit; text-wrap: balance; }
 .rp-band .mod-custom p:empty { display: none; }
 
 /* Knopf im Band und im Beitrag */
@@ -429,7 +429,7 @@ body.site .rp-band .mod-custom a, body.site #sp-component a.rp-cta {
   font: 500 17px/1.2 var(--rp-font-caps); letter-spacing: .06em;
   transition: background-color .25s, color .25s;
 }
-body.site .rp-band .mod-custom a { background: var(--rp-cta-btn); color: var(--rp-cta-btn-text); }
+body.site .rp-band .mod-custom a { background: var(--rp-cta-btn); color: var(--rp-cta-btn-text); font-size: 16px; padding: 12px 24px; }
 body.site .rp-band .mod-custom a:hover, body.site .rp-band .mod-custom a:focus-visible { background: #fff; }
 body.site .rp-band .mod-custom a:focus-visible { outline-color: #fff; }
 body.site #sp-component a.rp-cta { background: var(--rp-cta-bg); color: var(--rp-cta-text); font-size: clamp(18px, 1.8vw, 21px); padding: 19px 40px; }
