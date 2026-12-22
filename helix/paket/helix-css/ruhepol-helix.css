@@ -1,5 +1,5 @@
 /*
- * Ruhepol für Helix Ultimate (0.4.0)
+ * Ruhepol für Helix Ultimate (0.4.1)
  * Legt das ruhige Ruhepol-Aussehen über den Helix-Standard. Aufbau, Handy-Menü (ab 992 px)
  * und Layout bleiben Helix. Farben kommen aus der Helix-Einstellung „Eigener Stil“,
  * hier stehen nur Schriften und Details, die Helix nicht als Einstellung hat.
@@ -382,3 +382,20 @@ body.view-featured .blog-featured .item-content blockquote {
   position: relative; left: 50%; transform: translateX(-50%);
 }
 @media (max-width: 767px) { body.view-featured .blog-featured .item-content blockquote { width: calc(94vw - 40px); } }
+
+/* 11. Einleitungsbild auf der Startseite rechts neben dem Text, am Handy mittig darüber (0.4.1).
+       Das Bild steht im Beitrag unter „Bilder und Links > Einleitungsbild“. */
+body.view-featured .blog-featured .blog-item:has(> .article-intro-image) { display: flow-root; }
+body.view-featured .blog-featured .article-intro-image { float: none; width: min(62%, 240px); margin: 0 auto 24px; border: 0; }
+body.view-featured .blog-featured .article-intro-image img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 100%; border-radius: 12px; }
+@media (min-width: 768px) {
+  body.view-featured .blog-featured .article-intro-image { float: right; width: 32%; max-width: 290px; margin: 8px 0 24px clamp(28px, 4vw, 52px); }
+  body.view-featured .blog-featured .article-intro-image img { aspect-ratio: 2 / 3; }
+  body.view-featured .blog-featured .article-intro-image ~ .item-content { max-width: none; }
+  body.view-featured .blog-featured .article-intro-image ~ .item-content > p { display: flow-root; text-align: left; }
+  body.view-featured .blog-featured .article-intro-image ~ .item-content > blockquote,
+  body.view-featured .blog-featured .article-intro-image ~ .item-content > .readmore { clear: both; }
+}
+@media (min-width: 1400px) {
+  body.view-featured .blog-featured .article-intro-image img { aspect-ratio: 3 / 4; }
+}

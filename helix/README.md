@@ -19,7 +19,7 @@ kann dieser Ordner einfach gelöscht werden.
 ## Einrichten (DEV-Seite)
 
 1. Sicherung der Seite anlegen.
-2. **System > Erweiterungen installieren**: `file_ruhepol_helix_0.4.0.zip` hochladen.
+2. **System > Erweiterungen installieren**: `file_ruhepol_helix_0.4.1.zip` hochladen.
 3. **System > Site-Templates-Stile**: den Helix-Stil kopieren (Kopieren-Knopf). Mit der Kopie weiterarbeiten.
 4. Kopie öffnen > **Erweitert > Import/Export > Import**: `ruhepol-helix-einstellungen.json` wählen.
    Achtung: Der Import ersetzt *alle* Einstellungen dieses Stils.
@@ -30,6 +30,13 @@ kann dieser Ordner einfach gelöscht werden.
    Menüzuweisung „Auf allen Seiten“.
 7. Hero-Bild je Seite: am Menüpunkt Reiter „Seitentitel“ (Helix) einschalten, Bild, Titel und Untertitel setzen.
 8. Kopie als Standard setzen und ansehen. Joomla-Cache leeren, falls etwas nicht erscheint.
+
+## Version 0.4.1
+
+- Startseite: Das Einleitungsbild eines Beitrags (**Bilder und Links > Einleitungsbild**) steht ab 768 px
+  rechts neben dem Text, der dann linksbündig läuft; am Handy mittig über dem Text
+- Update von 0.4.0: ZIP darüber installieren, danach im Eigenen CSS den Block von
+  `/* 15. Einleitungsbild …` bis `/* Ende 15 */` löschen (falls eingefügt), Joomla-Cache leeren
 
 ## Version 0.4.0
 
