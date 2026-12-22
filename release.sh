@@ -1,30 +1,59 @@
 #!/bin/sh
-# Neues Release vorbereiten:
-# 1. <version> in template/templateDetails.xml erhöhen
-# 2. ./release.sh ausführen: baut das ZIP und schreibt updates/ruhepol.xml
-# 3. Committen und pushen: das ZIP liegt danach in packages/ und Joomla lädt es von dort
+# Neues Release vorbereiten.
+#
+#   ./release.sh         Template Ruhepol   (Version aus template/templateDetails.xml)
+#   ./release.sh helix   Ruhepol für Helix  (Version aus helix/paket/ruhepol_helix.xml)
+#
+# 1. <version> in der genannten Datei erhöhen
+# 2. Skript ausführen: baut das ZIP nach packages/ und schreibt die Update-XML in updates/
+# 3. Committen und pushen: Joomla lädt Update-XML und ZIP von dort (Branch main)
 set -e
 cd "$(dirname "$0")"
-ZIP=$(./build.sh)
-VERSION=$(sed -n 's:.*<version>\(.*\)</version>.*:\1:p' template/templateDetails.xml | head -1)
-mkdir -p packages
+REPO=froemer4773/joomla-template-ruhepol
+
+case "${1:-ruhepol}" in
+	ruhepol)
+		ZIP=$(./build.sh)
+		MANIFEST=template/templateDetails.xml
+		UPDATE_XML=updates/ruhepol.xml
+		NAME="Ruhepol"
+		DESCRIPTION="Ruhiges Joomla-Template für Yoga- und Physiostudios"
+		ELEMENT=ruhepol
+		TYPE=template
+		;;
+	helix)
+		ZIP=$(./helix/build.sh)
+		MANIFEST=helix/paket/ruhepol_helix.xml
+		UPDATE_XML=updates/ruhepol_helix.xml
+		NAME="Ruhepol für Helix Ultimate"
+		DESCRIPTION="Ruhepol-Design für Helix Ultimate: Schriften und CSS"
+		# Bei Dateipaketen ist das Element der Name der Manifest-Datei ohne .xml
+		ELEMENT=ruhepol_helix
+		TYPE=file
+		;;
+	*)
+		echo "Aufruf: ./release.sh [ruhepol|helix]" >&2
+		exit 1
+		;;
+esac
+
+VERSION=$(sed -n 's:.*<version>\(.*\)</version>.*:\1:p' "$MANIFEST" | head -1)
+mkdir -p packages updates
 cp "$ZIP" packages/
 SHA=$(sha512sum "$ZIP" | cut -d' ' -f1)
-REPO=froemer4773/joomla-template-ruhepol
-mkdir -p updates
-cat > updates/ruhepol.xml <<XML
+cat > "$UPDATE_XML" <<XML
 <?xml version="1.0" encoding="UTF-8"?>
 <updates>
 	<update>
-		<name>Ruhepol</name>
-		<description>Ruhiges Joomla-Template für Yoga- und Physiostudios</description>
-		<element>ruhepol</element>
-		<type>template</type>
+		<name>${NAME}</name>
+		<description>${DESCRIPTION}</description>
+		<element>${ELEMENT}</element>
+		<type>${TYPE}</type>
 		<client>site</client>
 		<version>${VERSION}</version>
-		<infourl title="Ruhepol ${VERSION}">https://github.com/${REPO}</infourl>
+		<infourl title="${NAME} ${VERSION}">https://github.com/${REPO}</infourl>
 		<downloads>
-			<downloadurl type="full" format="zip">https://raw.githubusercontent.com/${REPO}/main/packages/tpl_ruhepol_${VERSION}.zip</downloadurl>
+			<downloadurl type="full" format="zip">https://raw.githubusercontent.com/${REPO}/main/packages/$(basename "$ZIP")</downloadurl>
 		</downloads>
 		<sha512>${SHA}</sha512>
 		<tags>
@@ -38,4 +67,4 @@ cat > updates/ruhepol.xml <<XML
 </updates>
 XML
 echo "$ZIP"
-echo "updates/ruhepol.xml -> Version $VERSION"
+echo "$UPDATE_XML -> Version $VERSION"
