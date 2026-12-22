@@ -19,7 +19,7 @@ kann dieser Ordner einfach gelöscht werden.
 ## Einrichten (DEV-Seite)
 
 1. Sicherung der Seite anlegen.
-2. **System > Erweiterungen installieren**: `file_ruhepol_helix_0.4.1.zip` hochladen.
+2. **System > Erweiterungen installieren**: `file_ruhepol_helix_0.4.2.zip` (liegt in `../packages/`) hochladen.
 3. **System > Site-Templates-Stile**: den Helix-Stil kopieren (Kopieren-Knopf). Mit der Kopie weiterarbeiten.
 4. Kopie öffnen > **Erweitert > Import/Export > Import**: `ruhepol-helix-einstellungen.json` wählen.
    Achtung: Der Import ersetzt *alle* Einstellungen dieses Stils.
@@ -30,6 +30,22 @@ kann dieser Ordner einfach gelöscht werden.
    Menüzuweisung „Auf allen Seiten“.
 7. Hero-Bild je Seite: am Menüpunkt Reiter „Seitentitel“ (Helix) einschalten, Bild, Titel und Untertitel setzen.
 8. Kopie als Standard setzen und ansehen. Joomla-Cache leeren, falls etwas nicht erscheint.
+
+## Updates über Joomla
+
+Ab Version 0.4.2 meldet sich das Paket bei Joomla mit einem Update-Server. Wer eine ältere Version hat,
+installiert 0.4.2 einmal von Hand (**System > Erweiterungen installieren**, ZIP über die alte Version).
+Danach erscheinen neue Versionen unter **System > Aktualisieren > Erweiterungen**.
+
+Neue Version veröffentlichen:
+
+1. `<version>` in `paket/ruhepol_helix.xml` erhöhen (und im Kopfkommentar von `paket/helix-css/ruhepol-helix.css`)
+2. Im Hauptordner `./release.sh helix` ausführen (baut das ZIP nach `packages/`, schreibt `updates/ruhepol_helix.xml`)
+3. Committen und nach `main` bringen. Joomla findet das Update beim nächsten Prüfen.
+
+## Version 0.4.2
+
+- Update-Server eingetragen, am Aussehen ändert sich nichts
 
 ## Version 0.4.1
 

@@ -72,3 +72,5 @@ Neue Version veröffentlichen:
 1. `<version>` in `template/templateDetails.xml` erhöhen
 2. `./release.sh` ausführen (baut das ZIP nach `packages/` und aktualisiert `updates/ruhepol.xml`)
 3. Committen und pushen. Fertig: Joomla-Seiten sehen das Update beim nächsten Prüfen.
+
+Das Paket „Ruhepol für Helix“ hat eine eigene Update-Quelle (`updates/ruhepol_helix.xml`) und wird mit `./release.sh helix` veröffentlicht, siehe [`helix/README.md`](helix/README.md).

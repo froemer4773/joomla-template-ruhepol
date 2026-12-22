@@ -1,12 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <extension type="file" method="upgrade">
 	<name>file_ruhepol_helix</name>
-	<version>0.4.1</version>
+	<version>0.4.2</version>
 	<creationDate>2026-12</creationDate>
 	<author>Frank</author>
 	<copyright>(C) 2026</copyright>
 	<license>GNU General Public License version 2 or later; Schriften: SIL Open Font License 1.1</license>
 	<description>Ruhepol-Design für Helix Ultimate: lokale Schriften in media/ruhepol_helix, CSS in templates/shaper_helixultimate/css/custom (lädt Helix automatisch).</description>
+	<updateservers>
+		<server type="extension" priority="1" name="Ruhepol für Helix Ultimate">https://raw.githubusercontent.com/froemer4773/joomla-template-ruhepol/main/updates/ruhepol_helix.xml</server>
+	</updateservers>
 	<scriptfile>script.php</scriptfile>
 	<fileset>
 		<files folder="media" target="media/ruhepol_helix">
