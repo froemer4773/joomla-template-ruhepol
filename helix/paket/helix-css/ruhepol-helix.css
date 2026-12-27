@@ -1,5 +1,5 @@
 /*
- * Ruhepol für Helix Ultimate (0.4.6)
+ * Ruhepol für Helix Ultimate (0.4.7)
  * Legt das ruhige Ruhepol-Aussehen über den Helix-Standard. Aufbau, Handy-Menü (ab 992 px)
  * und Layout bleiben Helix. Farben kommen aus der Helix-Einstellung „Eigener Stil“,
  * hier stehen nur Schriften und Details, die Helix nicht als Einstellung hat.
@@ -23,6 +23,7 @@
 :root {
   --rp-primary: #274E13;
   --rp-accent: #D5A6BD;
+  --rp-full: #7A1A1A;
   --rp-footer-line: #787878;
   --rp-line: rgba(0, 0, 0, .14);
   --rp-soft: rgba(0, 0, 0, .72);
@@ -175,6 +176,11 @@ table:has(> thead) > tbody > tr:hover > * { background: rgba(255, 255, 255, .4);
 .cm-datelist [data-cm-slots] {
   display: inline-block; font-size: 13px; padding: 4px 10px; border-radius: 99px; white-space: nowrap;
   background: color-mix(in srgb, var(--rp-primary) 10%, transparent); color: var(--rp-primary);
+}
+/* Ausgebucht in Rot (0.4.7). Der Knopf trägt data-waitlist="1" auch nach Anmeldeschluss; dann steht unter der
+   Anzeige ein div-Hinweis, und sie bleibt grün, weil noch Plätze frei sind. */
+.cm-datelist tr:has([data-cm-book][data-waitlist="1"]) td:not(:has(> div)) > [data-cm-slots] {
+  background: color-mix(in srgb, var(--rp-full) 14%, transparent); color: var(--rp-full);
 }
 .cm-datelist .cm-table > thead th:nth-child(5),
 .cm-datelist .cm-table > tbody td:nth-child(5) { text-align: end; white-space: nowrap; }
