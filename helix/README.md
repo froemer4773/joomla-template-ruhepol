@@ -19,7 +19,7 @@ kann dieser Ordner einfach gelöscht werden.
 ## Einrichten (DEV-Seite)
 
 1. Sicherung der Seite anlegen.
-2. **System > Erweiterungen installieren**: `file_ruhepol_helix_0.4.6.zip` (liegt in `../packages/`) hochladen.
+2. **System > Erweiterungen installieren**: `file_ruhepol_helix_0.4.7.zip` (liegt in `../packages/`) hochladen.
 3. **System > Site-Templates-Stile**: den Helix-Stil kopieren (Kopieren-Knopf). Mit der Kopie weiterarbeiten.
 4. Kopie öffnen > **Erweitert > Import/Export > Import**: `ruhepol-helix-einstellungen.json` wählen.
    Achtung: Der Import ersetzt *alle* Einstellungen dieses Stils.
@@ -42,6 +42,11 @@ Neue Version veröffentlichen:
 1. `<version>` in `paket/ruhepol_helix.xml` erhöhen (und im Kopfkommentar von `paket/helix-css/ruhepol-helix.css`)
 2. Im Hauptordner `./release.sh helix` ausführen (baut das ZIP nach `packages/`, schreibt `updates/ruhepol_helix.xml`)
 3. Committen und nach `main` bringen. Joomla findet das Update beim nächsten Prüfen.
+
+## Version 0.4.7
+
+- Termine-Liste (Course Manager): Bei ausgebuchten Kursen ist die Anzeige „0/6 frei“ rot statt grün. Kurse, bei denen
+  nur der Anmeldeschluss vorbei ist, bleiben grün. Farbe bei Bedarf im Eigenen CSS über `--rp-full` ändern
 
 ## Version 0.4.6
 
